@@ -35,9 +35,9 @@ def validate_input(prompt: str, type_input: str = "string"):
 def classify_bill(total_amount):
     if total_amount < 1000000:
         return "Nhỏ"
-    elif total_amount < 1000000 and total_amount < 5000000:
+    elif total_amount < 5000000:
         return "Vừa"
-    elif total_amount < 5000000 and total_amount < 15000000:
+    elif total_amount  < 15000000:
         return "Lớn"
     else: 
         return "Cao cấp"
@@ -68,7 +68,7 @@ def add_bill(bills):
             pro_price = validate_input("Nhập đơn giá sản phẩm: ", "int")
             pro_quantity = validate_input("Nhập số lượng sản phẩm: ", "int")
             voucher = validate_input("Nhập số tiền giảm giá: ", "int")
-            total_amount = [(pro_price * pro_quantity) - voucher] * 1.1
+            total_amount = ((pro_price * pro_quantity) - voucher) * 1.1
             classify = classify_bill(total_amount)
 
             new_bill = {
@@ -77,7 +77,7 @@ def add_bill(bills):
                 "pro_price": pro_price,
                 "pro_quantity": pro_quantity,
                 "voucher": voucher,
-                "total_amount": [(pro_price * pro_quantity) - voucher] * 1.1,
+                "total_amount": ((pro_price * pro_quantity) - voucher) * 1.1,
                 "classify": classify_bill(total_amount)
             }
 
@@ -96,8 +96,16 @@ def update_bill(bills):
             pro_price = validate_input("Nhập đơn giá sản phẩm: ", "int")
             pro_quantity = validate_input("Nhập số lượng sản phẩm: ", "int")
             voucher = validate_input("Nhập số tiền giảm giá", "int")
-            total_amount = [(pro_price * pro_quantity) - voucher] * 1.1
+            total_amount = ((pro_price * pro_quantity) - voucher) * 1.1
             classify = classify_bill(total_amount)
+            i.update({
+                "pro_price": pro_price,
+                "pro_quantity": pro_quantity,
+                "voucher": voucher,
+                "total_amount": total_amount,
+                "classify": classify
+            })
+
     else:
         print("Không tìm thấy hóa đơn!")
 
@@ -105,11 +113,11 @@ def update_bill(bills):
 
 
 def main():
-    while True:
-        bills = [
+    bills = [
             {"id": "HD001", "pro_name": "Ban Phím Co Corsair", "pro_price": 1800000, "pro_quantity": 2, "voucher": 200000, "total_amount": 37400000, "classify": "Lớn"},
             {"id": "HD002", "pro_name": "Laptop", "pro_price": 78800000, "pro_quantity": 5, "voucher": 2200000 }
         ]
+    while True:
         menu()
         choice = input("Nhập lựa chọn của bạn từ (1-8): ")
         match choice:
